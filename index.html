@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radio I.C. Ciampino 1 — Web Radio Scolastica</title>
+  <meta name="description" content="Web radio ufficiale dell'Istituto Comprensivo Ciampino 1: diretta streaming, progetti degli studenti e comunicazioni." />
+  <meta property="og:title" content="Radio I.C. Ciampino 1" />
+  <meta property="og:description" content="Ascolta la diretta della web radio scolastica dell'Istituto Comprensivo Ciampino 1." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="logo-ciampino1.jpg" />
+  <link rel="icon" type="image/jpeg" href="logo-ciampino1.jpg" />
+
+  <style>
+    :root {
+      --blu-scuro: #0b2249;
+      --blu-medio: #143773;
+      --blu-chiaro: #1f4f9e;
+      --oro: #d4af37;
+      --oro-chiaro: #f0d77d;
+      --bianco: #ffffff;
+      --grigio-chiaro: #f4f6fa;
+      --testo: #132238;
+      --testo-secondario: #4b5d78;
+      --bordo: rgba(212, 175, 55, 0.35);
+      --ombra: 0 18px 40px rgba(11, 34, 73, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--blu-scuro) 0%, var(--blu-medio) 52%, var(--grigio-chiaro) 52%, var(--grigio-chiaro) 100%);
+      color: var(--testo);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: rgba(11, 34, 73, 0.94);
+      border-bottom: 2px solid var(--oro);
+      color: var(--bianco);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-istituto {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--oro-chiaro);
+    }
+
+    .stato-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--bianco);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--oro);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 32px auto 48px;
+      padding: 0 20px;
+    }
+
+    .player-card {
+      background: var(--bianco);
+      border: 2px solid var(--bordo);
+      border-radius: 20px;
+      box-shadow: var(--ombra);
+      padding: 32px 28px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .logo-box {
+      background: linear-gradient(145deg, var(--blu-scuro), var(--blu-medio));
+      border: 2px solid var(--oro);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .radio-info h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--blu-scuro);
+      margin-bottom: 6px;
+    }
+
+    .sottotitolo {
+      color: var(--testo-secondario);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .controlli {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-play {
+      background: linear-gradient(135deg, var(--blu-scuro), var(--blu-chiaro));
+      color: var(--oro-chiaro);
+      border: 2px solid var(--oro);
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-play:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--blu-medio);
+      color: var(--blu-scuro);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: #f8faff;
+    }
+
+    .btn-link:hover {
+      background: #eef3fc;
+    }
+
+    .volume-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--testo-secondario);
+      font-size: 0.9rem;
+    }
+
+    .volume-box input[type="range"] {
+      accent-color: var(--blu-scuro);
+      cursor: pointer;
+      width: 120px;
+    }
+
+    .messaggio-stato {
+      background: #f5f7fb;
+      border-left: 4px solid var(--oro);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--testo);
+    }
+
+    .grid-info {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .info-box {
+      background: var(--bianco);
+      border: 1px solid rgba(11, 34, 73, 0.12);
+      border-top: 4px solid var(--oro);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(11, 34, 73, 0.06);
+    }
+
+    .info-box h2 {
+      font-size: 1.1rem;
+      color: var(--blu-scuro);
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      font-size: 0.94rem;
+      color: var(--testo-secondario);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--testo-secondario);
+    }
+
+    @media (max-width: 720px) {
+      .player-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px 18px;
+      }
+
+      .logo-box {
+        max-width: 190px;
+        margin: 0 auto;
+      }
+
+      .controlli,
+      .volume-box,
+      .topbar-inner {
+        justify-content: center;
+      }
+
+      .messaggio-stato {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="badge-istituto">Istituto Comprensivo Ciampino 1</span>
+      <span class="stato-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="badge-stato">Pronto all'ascolto</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="player-card" aria-label="Lettore Radio I.C. Ciampino 1">
+      <div class="logo-box">
+        <img
+          id="logo-radio"
+          src="logo-ciampino1.jpg"
+          alt="Logo ufficiale Radio I.C. Ciampino 1"
+          onerror="this.onerror=null; this.src='logo-ciampino1.jpeg';"
+        />
+      </div>
+
+      <div class="radio-info">
+        <h1>Radio I.C. Ciampino 1</h1>
+        <p class="sottotitolo">
+          La voce della nostra scuola: programmi, approfondimenti, musica e progetti degli studenti.
+        </p>
+
+        <div class="controlli">
+          <button id="btn-play" class="btn-play" type="button">▶ Ascolta la diretta</button>
+          <a
+            class="btn-link"
+            href="https://fastcast4u.com/player/webradioicciamp1/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apri lettore esterno
+          </a>
+        </div>
+
+        <div class="volume-box">
+          <label for="volume-slider">Volume</label>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" />
+        </div>
+
+        <p id="messaggio-stato" class="messaggio-stato">
+          Premi <strong>Ascolta la diretta</strong> per avviare il flusso audio oppure usa il pulsante <strong>Apri lettore esterno</strong> se il tuo browser richiede il player dedicato.
+        </p>
+
+        <audio id="radio-audio" preload="none"></audio>
+      </div>
+    </section>
+
+    <section class="grid-info" aria-label="Informazioni sulla web radio">
+      <article class="info-box">
+        <h2>Spazio degli studenti</h2>
+        <p>
+          Uno spazio educativo e creativo curato da alunni e docenti dell'Istituto Comprensivo Ciampino 1 per condividere idee, notizie e laboratori.
+        </p>
+      </article>
+
+      <article class="info-box">
+        <h2>Ascolto semplice</h2>
+        <p>
+          Puoi ascoltare la trasmissione da computer, tablet o smartphone tramite il lettore integrato o aprendo il player dedicato.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Radio I.C. Ciampino 1 — Canale web radio scolastico (<code>webradioicciamp1</code>)
+  </footer>
+
+  <script>
+    const STREAM_URL = "https://eu1.fastcast4u.com/stream/webradioicciamp1/stream.pls";
+    const FALLBACK_PLAYER_URL = "https://fastcast4u.com/player/webradioicciamp1/";
+
+    const audio = document.getElementById("radio-audio");
+    const btnPlay = document.getElementById("btn-play");
+    const volumeSlider = document.getElementById("volume-slider");
+    const messaggioStato = document.getElementById("messaggio-stato");
+    const badgeStato = document.getElementById("badge-stato");
+
+    audio.volume = parseFloat(volumeSlider.value);
+
+    function aggiornaInterfaccia(inRiproduzione, testoStato, testoBadge) {
+      btnPlay.textContent = inRiproduzione ? "⏸ Metti in pausa" : "▶ Ascolta la diretta";
+      messaggioStato.innerHTML = testoStato;
+      badgeStato.textContent = testoBadge;
+    }
+
+    btnPlay.addEventListener("click", async () => {
+      if (!audio.paused) {
+        audio.pause();
+        aggiornaInterfaccia(
+          false,
+          "Riproduzione in pausa. Premi <strong>Ascolta la diretta</strong> per riprendere.",
+          "In pausa"
+        );
+        return;
+      }
+
+      aggiornaInterfaccia(
+        false,
+        "Connessione al flusso audio in corso...",
+        "Connessione..."
+      );
+
+      try {
+        audio.src = STREAM_URL;
+        await audio.play();
+        aggiornaInterfaccia(
+          true,
+          "Stai ascoltando <strong>Radio I.C. Ciampino 1</strong> in diretta.",
+          "In onda"
+        );
+      } catch (err) {
+        aggiornaInterfaccia(
+          false,
+          `Impossibile avviare il flusso diretto in questa pagina. Puoi ascoltare subito tramite il <a href="${FALLBACK_PLAYER_URL}" target="_blank" rel="noopener noreferrer">lettore esterno FastCast4u</a>.`
+          ,
+          "Lettore esterno"
+        );
+      }
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      audio.volume = parseFloat(volumeSlider.value);
+    });
+
+    audio.addEventListener("error", () => {
+      aggiornaInterfaccia(
+        false,
+        `Il flusso audio diretto non è riproducibile qui al momento. Puoi aprire il <a href="${FALLBACK_PLAYER_URL}" target="_blank" rel="noopener noreferrer">lettore esterno FastCast4u</a>.`
+        ,
+        "Verifica stream"
+      );
+    });
+  </script>
+</body>
+</html>
